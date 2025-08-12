@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# E-Commerce App (Next.js + React)
+
+A simple demo internet-store implementing the test assignment requirements.
+
+Features implemented:
+- Home page with products and 3 display modes: Grid 4 columns (small cards), Grid 2 columns (large cards), List view.
+- Switch between views via selector; your cart and view state are managed via React Context API.
+- Drag & Drop reordering of product blocks on the Home page using native HTML5 DnD (no heavy deps).
+- Product detail page: /product/[id]
+- Cart page: /cart with quantity update, removal and a mock checkout.
+- Next.js API Routes for product data: /api/products and /api/products/[id]
+- Responsive design using Tailwind CSS v4.
+- Basic filtering by category and max price on the Home page.
 
 ## Getting Started
 
-First, run the development server:
+Requirements: Node 18+.
+
+Install dependencies and start dev server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Notes on Architecture
+- App Router (Next.js 15) is used. Global state is provided via `src/context/StoreContext.jsx` using React Context API. It stores cart, view mode, drag-order and filters.
+- UI components are in `src/components/*`. The product board composes view switcher, filters, and the drag-and-drop grid/list.
+- API routes live in `src/app/api/products/*` and return mock data from `src/data/products.js`.
+- Pages:
+  - `/` renders the product board (server imports mock data for reliability in dev/SSG).
+  - `/product/[id]` shows product details and allows adding to cart.
+  - `/cart` shows the cart content, lets you change quantity, remove, and run a simulated checkout.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Rationale
+- Context API was chosen for simplicity (Redux Toolkit is also a good fit, but Context suffices here).
+- Native HTML5 Drag & Drop keeps the bundle minimal while meeting the requirement. For production-scale DnD, a library like `react-beautiful-dnd` could be integrated.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
